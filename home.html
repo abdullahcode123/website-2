@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A,B,D Restaurant</title>
+    <style>
+        body{
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .topnav{
+            overflow: hidden;
+            background-color: rgb(238, 143, 0);
+        }
+        .topnav a{
+           float: left;
+           color: rgb(0, 0, 0);
+           text-align: center;
+           padding: 14px 16px;
+           text-decoration: none;
+           font-size: 17px;
+        }
+        .topnav a:hover{
+            background-color: rgb(255, 123, 0);
+            color: black;
+        }
+        .topnav a.active{
+            background-color: rgb(151, 30, 0);
+            color: wheat;
+        }
+        .mySlides{
+          height: 300px;
+          width: 100%;
+          object-fit: cover;
+        }
+        .footer{
+            background-color: rgb(255, 60, 0);
+            color: beige;
+            text-align: center;
+            padding: 10px;
+            font-size: 18px;
+        }
+        h1{
+            text-align: center;
+            color: rgb(255, 60, 0);
+        }
+        .container{
+            height: 60px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            justify-content: center;
+        }
+        button{
+            background-color: brown;
+            color: wheat;
+            padding: 10px 16px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover{
+            background-color: rgb(255, 140, 0);
+            color: black;
+        }
+        .pizza, .burger, .drinks, .sandwiches{
+          background-color: bisque;
+          color: brown;
+          padding: 10px;
+          border-radius: 8px;
+          font-size: 18px;
+        }
+        h2{
+            color: rgb(90, 24, 24);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="topnav">
+        <a href="home.html" class="active">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="offer.html">Best Offer</a>
+        <a href="about.html">About-Us</a>
+        <a href="cart.html">Cart</a>
+    </div>
+
+    <section>
+        <img src="image (1).jpg" class="mySlides">
+        <img src="image.jpg" class="mySlides">
+        <img src="image (2).jpg" class="mySlides">
+        <img src="image (3).jpg" class="mySlides">
+    </section>
+
+    <section>
+        <h1>Our Menu</h1>
+
+        <div class="container">
+            <button onclick="alert('Pizza ordered!')">Pizza</button>
+            <button onclick="alert('Burger ordered!')">Burger</button>
+            <button onclick="alert('Drink ordered!')">Drinks</button>
+            <button onclick="alert('Sandwich ordered!')">Sandwiches</button>
+        </div>
+
+        <h2>Pizza</h2>
+        <p class="pizza">🍕 Delicious fresh pizza with rich cheese and toppings! 🍕✨</p>
+        <hr>
+
+        <h2>Burger</h2>
+        <p class="burger">🍔 Juicy and flavorful burgers grilled to perfection! 🍔✨</p>
+        <hr>
+
+        <h2>Drinks</h2>
+        <p class="drinks">🥤 Refreshing juices, milkshakes & iced coffees! 🥤✨</p>
+        <hr>
+
+        <h2>Sandwiches</h2>
+        <p class="sandwiches">🥪 Freshly made sandwiches with crisp veggies! 🥪✨</p>
+    </section>
+
+    <div class="footer">
+        © Powered by Abdullah
+    </div>
+
+    <script>
+        var slide = 0;
+        carousel();
+
+        function carousel(){
+            var x = document.getElementsByClassName("mySlides");
+            for (let i = 0; i < x.length; i++){
+                x[i].style.display = "none";
+            }
+            slide++;
+            if (slide > x.length){ slide = 1; }
+            x[slide - 1].style.display = "block";
+            setTimeout(carousel, 3000);
+        }
+    </script>
+
+</body>
+</html>
+

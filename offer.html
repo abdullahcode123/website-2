@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Best Offers</title>
+<style>
+/* Same styling as menu (just copied) */
+body{ margin:0; font-family:Arial }
+.topnav{ background:rgb(238,143,0); overflow:hidden }
+.topnav a{ float:left; color:black; padding:14px 16px; text-decoration:none }
+.topnav a:hover{ background:rgb(255,123,0) }
+.topnav a.active{ background:rgb(151,30,0); color:wheat }
+h1{ text-align:center; color:rgb(255,60,0); }
+.offer-box{
+    width: 80%;
+    background: bisque;
+    margin: auto;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    color: brown;
+    font-size: 20px;
+}
+.footer{
+    background:rgb(255,60,0);
+    color:beige;
+    padding:10px;
+    text-align:center;
+}
+button{
+    background:brown;
+    border:none;
+    border-radius:10px;
+    color:wheat;
+    padding:10px 16px;
+}
+button:hover{
+    background:rgb(255,140,0);
+    color:black;
+}
+</style>
+</head>
+<body>
+
+<div class="topnav">
+    <a href="home.html">Home</a>
+    <a href="menu.html">Menu</a>
+    <a href="offer.html" class="active">Best Offer</a>
+    <a href="about.html">About-Us</a>
+    <a href="cart.html">Cart</a>
+</div>
+
+<h1>🔥 Today’s Special Offers 🔥</h1>
+
+<div class="offer-box">
+    <h2>Buy 1 Get 1 Pizza Free 🍕</h2>
+    <p>Only valid today 5pm - 10pm</p>
+    <button onclick="alert('Offer Applied!')">Order Now</button>
+</div>
+
+<br>
+
+<div class="offer-box">
+    <h2>Flat 40% Off on Burgers 🍔</h2>
+    <p>Limited Time Deal</p>
+    <button onclick="alert('Offer Applied!')">Order Now</button>
+</div>
+
+<br>
+
+<div class="offer-box">
+    <h2>Free Drink With Every Sandwich 🥪 + 🥤</h2>
+    <button onclick="alert('Offer Applied!')">Order Now</button>
+</div>
+
+<div class="footer">
+    © Powered by Abdullah
+</div>
+
+</body>
+</html>

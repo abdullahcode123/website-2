@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Menu - A,B,D Restaurant</title>
+
+<style>
+body{
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+.topnav{
+    overflow: hidden;
+    background-color: rgb(238, 143, 0);
+}
+.topnav a{
+    float: left;
+    color: black;
+    padding: 14px 16px;
+    text-decoration: none;
+    font-size: 17px;
+    text-align: center;
+}
+.topnav a:hover{
+    background-color: rgb(255, 123, 0);
+    color: black;
+}
+.topnav a.active{
+    background-color: rgb(151, 30, 0);
+    color: wheat;
+}
+h1{
+    text-align: center;
+    color: rgb(255, 60, 0);
+}
+.menu-container{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    padding: 20px;
+}
+.card{
+    background-color: bisque;
+    text-align: center;
+    border-radius: 10px;
+    padding: 15px;
+    color: brown;
+}
+.card img{
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+.card button{
+    background-color: brown;
+    color: wheat;
+    padding: 8px 12px;
+    margin-top: 10px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+}
+.card button:hover{
+    background-color: rgb(255, 140, 0);
+    color: black;
+}
+.footer{
+    background-color: rgb(255, 60, 0);
+    color: beige;
+    text-align: center;
+    padding: 10px;
+    font-size: 18px;
+}
+</style>
+
+</head>
+<body>
+<script>
+function addToCart(name, price){
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    let existing = cart.find(item => item.name === name);
+
+    if(existing){
+        existing.quantity += 1;
+    } else {
+        cart.push({name, price, quantity: 1});
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    alert(name + " Added to Cart");
+}
+</script>
+
+<div class="topnav">
+    <a href="home.html">Home</a>
+    <a href="menu.html" class="active">Menu</a>
+    <a href="offer.html">Best Offer</a>
+    <a href="about.html">About-Us</a>
+    <a href="cart.html">Cart</a>
+</div>
+
+<h1>Our Food Menu</h1>
+
+<div class="menu-container">
+
+    <div class="card">
+        <img src="pizza.jpg">
+        <h3>Cheese Pizza</h3>
+        <p>Fresh, cheesy & delicious</p>
+        <button onclick="addToCart('Cheese Pizza', 1200)">Order Now</button>
+
+    </div>
+
+    <div class="card">
+        <img src="burger.jpg">
+        <h3>Zinger Burger</h3>
+        <p>Crispy chicken with sauce</p>
+        <button onclick="addToCart('Zinger Burger', 1200)">Order Now</button>
+
+    </div>
+
+    <div class="card">
+        <img src="drinks.jpg">
+        <h3>Cold Drinks</h3>
+        <p>Chilled & refreshing</p>
+        <button onclick="addToCart('Cold Drinks', 1200)">Order Now</button>
+
+    </div>
+
+    <div class="card">
+        <img src="sandwich.jpg">
+        <h3>Club Sandwich</h3>
+        <p>Fresh veggies & layers</p>
+        <button onclick="addToCart('Club Sandwich', 1200)">Order Now</button>
+
+    </div>
+
+    <div class="card">
+        <img src="shawarma.jpg">
+        <h3>Chicken Shawarma</h3>
+        <p>Soft pita & juicy chicken</p>
+        <button onclick="addToCart('Chicken Shawarma', 1200)">Order Now</button>
+
+    </div>
+
+    <div class="card">
+        <img src="fries.jpg">
+        <h3>French Fries</h3>
+        <p>Crispy & golden</p>
+        <button onclick="addToCart('French Fries', 1200)">Order Now</button>
+
+    </div>
+
+</div>
+
+<div class="footer">
+    © Powered by Abdullah
+</div>
+
+</body>
+</html>
